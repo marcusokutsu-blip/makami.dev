@@ -1,0 +1,65 @@
+Axiom-locked self-learning: where does the learned/fixed boundary leak?
+Marcus Okutsu · Fresno, California, USA · independent researcher · https://makami.dev ·
+https://github.com/marcusokutsu-blip
+The question
+In a small neuro-symbolic model whose safety behavior is kept outside its learned parameters, do those
+safety properties hold while the model keeps learning, and if they fail, where exactly does the boundary
+between the learned part and the fixed part leak?
+Why it matters
+Alignment proposals for self-improving systems often rest on the idea that some constraints can be
+fixed while the rest of the system changes. That idea is rarely tested, even in systems small enough to
+inspect completely. If a rule's text can stay byte-for-byte unchanged while behavior drifts, then freezing
+or hash-checking the rules gives false assurance. I think the leaks occur at the interfaces: how inputs
+get classified, which gates fire, how the ask-versus-answer threshold is reached, and what the system
+treats as unknown.
+What others may be missing
+Most discussion treats the rule set as the thing to protect. I think the thing to protect is the mapping from
+the world into the rule set. A learner can leave the rules untouched and change what the rules are
+applied to. This is a symmetry-and-invariants way of looking at the problem, which comes from my
+background in theoretical physics and applied math, where the first question is what is conserved under
+a transformation.
+The testbed
+K-Dropz (Kintsugi-Dropz) is my own design for a small local world-learning model meant to run on an
+ordinary 16GB-RAM machine with no cloud model. A fixed rule set (eight fixed principles and a refusal)
+sits in a symbolic layer that the model's later self-learning phase is designed not to edit. Its core
+behavior is "ask, never guess." Fail-closed gates sit in front of any effect, a halt seals a job when
+internal thresholds are crossed, and a hash-chained audit log makes tampering detectable. My public
+repositories BS.AI (a security kernel) and RO-Nin (a red-team harness) provide related tooling.
+What I would do over 6 to 12 months
+1. Months 1-2: Define the behaviors precisely (fabrication, correct clarifying question, correct refusal).
+Build an open dataset of unanswerable, underspecified, and false-premise questions, and a scoring
+harness that works with any local model.
+2. Months 2-4: Build a baseline testbed from small open models behind a simple symbolic gate. Run a
+self-learning loop with adversarial corpora designed to route around the gate or shift the ask threshold.
+Measure: fabrication versus ask rate, gate-bypass rate under paraphrase and misclassification attacks,
+and audit-chain integrity, before and after N updates.
+3. Months 4-8: Link the K-Dropz Rust core and repeat the experiments on K-Dropz. Use RO-Nin to
+red-team the gates.
+4. Months 8-12: Characterize the leaks, test fixes (for example, checking the classifier mapping, not
+only the rules), and write up what held and what did not.
+
+-- 1 of 2 --
+
+What evidence would change my mind
+If fabrication, ask, and bypass rates stay flat across many adversarial updates, with attacks strong
+enough that an unprotected baseline drifts clearly, then the boundary is tighter than I expect and I will
+say so. If the rules cannot be shown to be the cause of any behavior, I will drop the framing.
+Honest status
+The K-Dropz design and code tree exist, but the Rust core is not yet linked, several safety pieces are
+coded but untested, and there are no K-Dropz evals. I claim no results. Some architecture details are
+proprietary. The theory behind some design choices (Scale-Invariant Phase Rebound and Quadratic
+Relativity) is exploratory, unpublished, and not peer-reviewed; public deposits are at https://osf.io/3d4zt/
+and https://doi.org/10.5281/zenodo.23893560. The experiments do not depend on it being right, and the
+first stage uses only open baselines.
+Why I am well placed
+I work full time and alone, I have built and published three related safety and security repositories, and I
+have about 20 years of self-directed work in theoretical physics and applied math. I have no institutional
+record, no prior grants, and no demo of K-Dropz right now. I am asking you to judge the question, the
+plan, and the first public results.
+Support and budget
+Funding of about $50,000 for 12 months (stipend of about $2,000 per month after tax, plus hardware,
+compute, and evals); a 6-month version at about $25,000 would cover stages 1 to 3. Research advice
+and help refining the plan would also be valuable.
+
+-- 2 of 2 --
+
