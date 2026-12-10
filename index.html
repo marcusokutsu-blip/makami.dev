@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makami.AI · Independent Research and Design Lab</title>
+<meta name="description" content="Makami.AI: Independent Research and Design Lab. Focus on Silicon-based Cognition and development.">
+<meta name="theme-color" content="#03080d">
+<link rel="icon" type="image/jpeg" href="assets/x-avatar.jpg">
+<style>
+  :root {
+    --bg: #03080d;
+    --bg-2: #06121a;
+    --card: #081824;
+    --line: rgba(96, 214, 236, 0.18);
+    --line-strong: rgba(96, 214, 236, 0.42);
+    --cyan: #4fd8ee;
+    --cyan-soft: #9fe9f6;
+    --text: #e3f1f5;
+    --muted: #8fabba;
+    --radius: 16px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan-soft); text-decoration: none; }
+  a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(3, 8, 13, 0.78);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 600; letter-spacing: 0.04em; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong); }
+  .nav nav { display: flex; gap: 26px; font-size: 0.95rem; }
+  .nav nav a { color: var(--muted); }
+  .nav nav a:hover { color: var(--cyan-soft); text-decoration: none; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: #050d14 url("assets/x-banner.jpg") center 40% / cover no-repeat;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(3,8,13,0.55) 0%, rgba(3,8,13,0.72) 55%, var(--bg) 100%),
+      radial-gradient(ellipse at center, rgba(3,8,13,0.15) 0%, rgba(3,8,13,0.6) 100%);
+  }
+  .hero .wrap {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 96px 0 110px;
+  }
+  .hero .logo {
+    width: 220px; height: 220px; border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 0 60px rgba(60, 200, 230, 0.35), 0 0 0 8px rgba(3,8,13,0.45);
+    background: #000;
+  }
+  .hero h1 {
+    margin: 34px 0 10px;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    text-shadow: 0 0 30px rgba(60, 200, 230, 0.35);
+  }
+  .hero .tagline {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    color: var(--cyan-soft);
+    max-width: 720px;
+  }
+  .hero .sub { margin: 14px 0 0; color: var(--muted); font-size: 1rem; }
+  .cta { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 999px;
+    border: 1px solid var(--line-strong); color: var(--text);
+    background: rgba(8, 24, 36, 0.7); font-weight: 500;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--cyan); box-shadow: 0 0 18px rgba(60, 200, 230, 0.25); }
+  .btn.primary { background: linear-gradient(135deg, #1aa7c4, #4fd8ee); color: #02121a; border-color: transparent; }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .eyebrow {
+    color: var(--cyan); text-transform: uppercase; letter-spacing: 0.22em;
+    font-size: 0.78rem; font-weight: 600; margin: 0 0 10px;
+  }
+  h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 600; letter-spacing: 0.02em; }
+  .lead { margin: 0 0 40px; color: var(--muted); max-width: 680px; font-size: 1.05rem; }
+
+  /* Products */
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(4, 1fr); }
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, var(--card), #050e15);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 50px 22px 24px;
+    display: flex; flex-direction: column;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .card .k { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; color: rgba(79, 216, 238, 0.55); font-size: 1.6rem; line-height: 1; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 600; }
+  .card .alt { margin: 0 0 14px; color: var(--muted); font-size: 0.88rem; }
+  .card p.desc { margin: 0 0 20px; color: var(--text); flex: 1; }
+  .card .more { font-size: 0.92rem; }
+  .pill {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #02121a; background: var(--cyan); padding: 3px 9px; border-radius: 999px; font-weight: 700;
+  }
+
+  /* Research */
+  .research { background: var(--bg-2); }
+  .links-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
+  .link-card {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 22px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: rgba(8, 24, 36, 0.6);
+    color: var(--text);
+  }
+  .link-card:hover { text-decoration: none; border-color: var(--line-strong); }
+  .link-card .icon {
+    flex: none; width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(79, 216, 238, 0.1); border: 1px solid var(--line); color: var(--cyan);
+  }
+  .link-card strong { display: block; font-size: 1.05rem; }
+  .link-card span.meta { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 4px; word-break: break-all; }
+  .icon svg { width: 22px; height: 22px; fill: currentColor; }
+
+  /* Contact */
+  .contact-box {
+    text-align: center; padding: 48px 24px;
+    border: 1px solid var(--line); border-radius: 22px;
+    background: radial-gradient(ellipse at top, rgba(40, 170, 200, 0.14), rgba(8, 24, 36, 0.5) 70%);
+  }
+  .contact-box .email { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 600; letter-spacing: 0.02em; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) {
+    .grid, .links-grid { grid-template-columns: 1fr; }
+    .nav .wrap { height: auto; flex-wrap: wrap; justify-content: center; padding: 12px 0 10px; row-gap: 8px; }
+    .nav nav { gap: 18px; font-size: 0.88rem; width: 100%; justify-content: center; }
+    .hero .wrap { padding: 64px 0 80px; }
+    .hero .logo { width: 170px; height: 170px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/x-avatar.jpg" alt="Makami.AI logo"><span>Makami.AI</span></a>
+    <nav aria-label="Sections">
+      <a href="#products">Products</a>
+      <a href="#research">Research</a>
+      <a href="#links">Links</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="assets/x-avatar.jpg" alt="Makami.AI logo: a torii gate inside a glowing droplet of light" width="400" height="400">
+      <h1>Makami.AI</h1>
+      <p class="tagline">Independent Research and Design Lab. Focus on Silicon-based Cognition and development</p>
+      <div class="cta">
+        <a class="btn primary" href="#products">Explore the products</a>
+        <a class="btn" href="https://x.com/Marcusokutsu1" rel="noopener">Follow on X</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="products">
+    <div class="wrap">
+      <p class="eyebrow">Products</p>
+      <h2>The Makami stack</h2>
+            <div class="grid">
+        <article class="card">
+          <span class="pill">Current focus</span>
+          <h3>Kintsugi-Dropz</h3>
+          <p class="alt">K-Dropz</p>
+          <p class="desc">AI safety and security research.</p>
+        </article>
+
+        <article class="card">
+          <h3>Bohei-Shield.AI</h3>
+          <p class="alt">BS.AI</p>
+          <p class="desc">Security kernel for AI agents.</p>
+          <a class="more" href="https://github.com/marcusokutsu-blip/Bohei-Shield.AI" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>RO-Nin</h3>
+          <p class="alt">Red-team suite</p>
+          <p class="desc">Red-team suite for Bohei-Shield.AI.</p>
+          <a class="more" href="https://github.com/marcusokutsu-blip/Bohei-Shield.AI" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="card">
+          <h3>Zanshin</h3>
+          <p class="alt">Post-quantum gate</p>
+          <p class="desc">Post-quantum gate for software you own.</p>
+          <a class="more" href="https://github.com/marcusokutsu-blip/Zanshin" rel="noopener">View on GitHub →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="research">
+    <div class="wrap">
+      <p class="eyebrow">Research</p>
+      <h2>Theoretical physics and applied mathematics</h2>
+      <p class="lead">Scale-Invariant Phase Rebound (SIPR) and Quadratic Relativity. Public&nbsp;deposits&nbsp;of&nbsp;prior&nbsp;work:</p>
+      <div class="links-grid">
+        <a class="link-card" href="https://osf.io/3d4zt/" rel="noopener">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 11h8v1.5H8V11zm0 3.5h8V16H8v-1.5zm0 3.5h5V19.5H8V18z"/></svg></span>
+          <span><strong>OSF profile</strong><span class="meta">osf.io/3d4zt</span></span>
+        </a>
+        <a class="link-card" href="https://zenodo.org/records/23893560" rel="noopener">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 11h8v1.5H8V11zm0 3.5h8V16H8v-1.5zm0 3.5h5V19.5H8V18z"/></svg></span>
+          <span><strong>Zenodo record</strong><span class="meta">zenodo.org/records/23893560</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="wrap">
+      <p class="eyebrow">Links</p>
+      <h2>Find Makami elsewhere</h2>
+      <div class="links-grid" style="margin-top:32px">
+        <a class="link-card" href="https://x.com/Marcusokutsu1" rel="noopener">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></span>
+          <span><strong>X</strong><span class="meta">@Marcusokutsu1</span></span>
+        </a>
+        <a class="link-card" href="https://github.com/marcusokutsu-blip" rel="noopener">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+          <span><strong>GitHub</strong><span class="meta">github.com/marcusokutsu-blip</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <p class="eyebrow">Contact</p>
+        <h2>Get in touch</h2>
+        <a class="email" href="mailto:mokutsu@makami.dev">mokutsu@makami.dev</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Makami</span>
+    <span>makami.dev</span>
+  </div>
+</footer>
+</body>
+</html>
