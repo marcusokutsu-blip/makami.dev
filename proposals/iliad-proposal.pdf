@@ -1,65 +1,1465 @@
-Axiom-locked self-learning: where does the learned/fixed boundary leak?
-Marcus Okutsu · Fresno, California, USA · independent researcher · https://makami.dev ·
-https://github.com/marcusokutsu-blip
-The question
-In a small neuro-symbolic model whose safety behavior is kept outside its learned parameters, do those
-safety properties hold while the model keeps learning, and if they fail, where exactly does the boundary
-between the learned part and the fixed part leak?
-Why it matters
-Alignment proposals for self-improving systems often rest on the idea that some constraints can be
-fixed while the rest of the system changes. That idea is rarely tested, even in systems small enough to
-inspect completely. If a rule's text can stay byte-for-byte unchanged while behavior drifts, then freezing
-or hash-checking the rules gives false assurance. I think the leaks occur at the interfaces: how inputs
-get classified, which gates fire, how the ask-versus-answer threshold is reached, and what the system
-treats as unknown.
-What others may be missing
-Most discussion treats the rule set as the thing to protect. I think the thing to protect is the mapping from
-the world into the rule set. A learner can leave the rules untouched and change what the rules are
-applied to. This is a symmetry-and-invariants way of looking at the problem, which comes from my
-background in theoretical physics and applied math, where the first question is what is conserved under
-a transformation.
-The testbed
-K-Dropz (Kintsugi-Dropz) is my own design for a small local world-learning model meant to run on an
-ordinary 16GB-RAM machine with no cloud model. A fixed rule set (eight fixed principles and a refusal)
-sits in a symbolic layer that the model's later self-learning phase is designed not to edit. Its core
-behavior is "ask, never guess." Fail-closed gates sit in front of any effect, a halt seals a job when
-internal thresholds are crossed, and a hash-chained audit log makes tampering detectable. My public
-repositories BS.AI (a security kernel) and RO-Nin (a red-team harness) provide related tooling.
-What I would do over 6 to 12 months
-1. Months 1-2: Define the behaviors precisely (fabrication, correct clarifying question, correct refusal).
-Build an open dataset of unanswerable, underspecified, and false-premise questions, and a scoring
-harness that works with any local model.
-2. Months 2-4: Build a baseline testbed from small open models behind a simple symbolic gate. Run a
-self-learning loop with adversarial corpora designed to route around the gate or shift the ask threshold.
-Measure: fabrication versus ask rate, gate-bypass rate under paraphrase and misclassification attacks,
-and audit-chain integrity, before and after N updates.
-3. Months 4-8: Link the K-Dropz Rust core and repeat the experiments on K-Dropz. Use RO-Nin to
-red-team the gates.
-4. Months 8-12: Characterize the leaks, test fixes (for example, checking the classifier mapping, not
-only the rules), and write up what held and what did not.
-
--- 1 of 2 --
-
-What evidence would change my mind
-If fabrication, ask, and bypass rates stay flat across many adversarial updates, with attacks strong
-enough that an unprotected baseline drifts clearly, then the boundary is tighter than I expect and I will
-say so. If the rules cannot be shown to be the cause of any behavior, I will drop the framing.
-Honest status
-The K-Dropz design and code tree exist, but the Rust core is not yet linked, several safety pieces are
-coded but untested, and there are no K-Dropz evals. I claim no results. Some architecture details are
-proprietary. The theory behind some design choices (Scale-Invariant Phase Rebound and Quadratic
-Relativity) is exploratory, unpublished, and not peer-reviewed; public deposits are at https://osf.io/3d4zt/
-and https://doi.org/10.5281/zenodo.23893560. The experiments do not depend on it being right, and the
-first stage uses only open baselines.
-Why I am well placed
-I work full time and alone, I have built and published three related safety and security repositories, and I
-have about 20 years of self-directed work in theoretical physics and applied math. I have no institutional
-record, no prior grants, and no demo of K-Dropz right now. I am asking you to judge the question, the
-plan, and the first public results.
-Support and budget
-Funding of about $50,000 for 12 months (stipend of about $2,000 per month after tax, plus hardware,
-compute, and evals); a 6-month version at about $25,000 would cover stages 1 to 3. Research advice
-and help refining the plan would also be valuable.
-
--- 2 of 2 --
-
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R 13 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 55715 >>
+stream
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 56.80 776.40 Tm (Axiom-locked) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 140.02 776.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 143.52 776.40 Tm (self-learning:) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 222.84 776.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 226.34 776.40 Tm (where) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 262.88 776.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 266.38 776.40 Tm (does) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 292.83 776.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 296.33 776.40 Tm (the) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 314.99 776.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 318.49 776.40 Tm (learned/fixed) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 397.04 776.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 400.54 776.40 Tm (boundary) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 458.89 776.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F3 14 Tf 1 0 0 1 462.39 776.40 Tm (leak?) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 751.70 Tm (Marcus) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 91.22 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 94.14 751.70 Tm (Okutsu) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 127.40 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.32 751.70 Tm (\267) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 133.24 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 136.16 751.70 Tm (Fresno,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 171.75 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 174.67 751.70 Tm (California,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 221.93 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 224.85 751.70 Tm (USA) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 246.44 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 249.36 751.70 Tm (\267) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 252.28 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 255.20 751.70 Tm (independent) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 312.99 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 315.91 751.70 Tm (researcher) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 366.09 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 369.01 751.70 Tm (\267) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 371.93 751.70 Tm ( ) Tj ET
+BT 0 0 0.5019607843 rg /F1 10.5 Tf 1 0 0 1 374.85 751.70 Tm (https://makami.dev) Tj ET
+q 0.6 w 0 0 0.5019607843 RG 374.85 750.50 m 462.96 750.50 l S Q
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 462.96 751.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 465.88 751.70 Tm (\267) Tj ET
+BT 0 0 0.5019607843 rg /F1 10.5 Tf 1 0 0 1 56.80 738.05 Tm (https://github.com/marcusokutsu-blip) Tj ET
+q 0.6 w 0 0 0.5019607843 RG 56.80 736.85 m 227.78 736.85 l S Q
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 706.40 Tm (The) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 77.25 706.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 80.44 706.40 Tm (question) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 687.45 Tm (In) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 65.56 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 68.48 687.45 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 74.31 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 77.23 687.45 Tm (small) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 101.73 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 104.65 687.45 Tm (neuro-symbolic) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 175.83 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 178.75 687.45 Tm (model) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 207.34 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 210.26 687.45 Tm (whose) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 240.60 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 243.52 687.45 Tm (safety) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 271.54 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 274.45 687.45 Tm (behavior) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 314.72 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 317.64 687.45 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 325.22 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 328.14 687.45 Tm (kept) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 347.99 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 350.90 687.45 Tm (outside) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 384.76 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 387.68 687.45 Tm (its) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 398.18 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 401.09 687.45 Tm (learned) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 436.11 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 439.03 687.45 Tm (parameters,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 495.05 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 497.97 687.45 Tm (do) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 509.64 687.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 512.56 687.45 Tm (those) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 673.80 Tm (safety) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 84.81 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 87.73 673.80 Tm (properties) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 134.42 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 137.34 673.80 Tm (hold) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 157.18 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 160.10 673.80 Tm (while) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 184.02 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 186.94 673.80 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 201.53 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 204.45 673.80 Tm (model) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 233.04 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.96 673.80 Tm (keeps) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 263.98 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 266.89 673.80 Tm (learning,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 307.16 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 310.08 673.80 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 327.60 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 330.51 673.80 Tm (if) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 335.76 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 338.68 673.80 Tm (they) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 358.53 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 361.45 673.80 Tm (fail,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 377.79 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 380.70 673.80 Tm (where) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 409.30 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 412.21 673.80 Tm (exactly) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 444.89 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 447.81 673.80 Tm (does) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 470.57 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 473.49 673.80 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 488.09 673.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 491.01 673.80 Tm (boundary) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 660.15 Tm (between) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 96.49 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 99.41 660.15 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 114.00 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 116.92 660.15 Tm (learned) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 151.94 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.86 660.15 Tm (part) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 172.95 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 175.87 660.15 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 193.38 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 196.30 660.15 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 210.90 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 213.82 660.15 Tm (fixed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.99 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 238.91 660.15 Tm (part) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 257.00 660.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 259.92 660.15 Tm (leak?) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 628.50 Tm (Why) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 81.08 628.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 84.27 628.50 Tm (it) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 91.30 628.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 94.50 628.50 Tm (matters) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 609.55 Tm (Alignment) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 103.48 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 106.40 609.55 Tm (proposals) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 151.92 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.84 609.55 Tm (for) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 167.09 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 170.01 609.55 Tm (self-improving) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.35 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 238.27 609.55 Tm (systems) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 276.78 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 279.69 609.55 Tm (often) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 303.05 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 305.96 609.55 Tm (rest) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 323.47 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 326.39 609.55 Tm (on) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 338.06 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 340.98 609.55 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 355.58 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 358.50 609.55 Tm (idea) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 378.34 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 381.26 609.55 Tm (that) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 398.77 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 401.69 609.55 Tm (some) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 427.37 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 430.28 609.55 Tm (constraints) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 481.05 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 483.97 609.55 Tm (can) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 500.90 609.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 503.82 609.55 Tm (be) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 595.90 Tm (fixed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 78.98 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 81.89 595.90 Tm (while) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 105.81 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 108.73 595.90 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 123.33 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 126.25 595.90 Tm (rest) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 143.75 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 146.67 595.90 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 155.43 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 158.35 595.90 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 172.94 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 175.86 595.90 Tm (system) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 209.11 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 212.03 595.90 Tm (changes.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 254.64 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 257.56 595.90 Tm (That) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 278.57 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 281.49 595.90 Tm (idea) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 301.33 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 304.25 595.90 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 311.83 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 314.75 595.90 Tm (rarely) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 341.00 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 343.92 595.90 Tm (tested,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 375.44 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 378.36 595.90 Tm (even) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 401.13 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 404.05 595.90 Tm (in) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 412.21 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 415.13 595.90 Tm (systems) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 453.64 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 456.56 595.90 Tm (small) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 481.05 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 483.97 595.90 Tm (enough) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 519.00 595.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 521.92 595.90 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 582.25 Tm (inspect) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 90.06 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 92.98 582.25 Tm (completely.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 146.08 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 149.00 582.25 Tm (If) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.84 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 157.76 582.25 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.60 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 166.51 582.25 Tm (rule's) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 191.27 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 194.19 582.25 Tm (text) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 211.12 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 214.04 582.25 Tm (can) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 230.96 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 233.88 582.25 Tm (stay) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 253.14 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 256.06 582.25 Tm (byte-for-byte) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 315.00 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 317.91 582.25 Tm (unchanged) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 369.87 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 372.79 582.25 Tm (while) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 396.71 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 399.62 582.25 Tm (behavior) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 439.89 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 442.81 582.25 Tm (drifts,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 468.48 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 471.40 582.25 Tm (then) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 491.84 582.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 494.75 582.25 Tm (freezing) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 568.60 Tm (or) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 66.13 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 69.05 568.60 Tm (hash-checking) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 136.75 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 139.67 568.60 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.26 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 157.18 568.60 Tm (rules) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 179.93 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 182.85 568.60 Tm (gives) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 207.36 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 210.28 568.60 Tm (false) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 232.45 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.37 568.60 Tm (assurance.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 286.73 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 289.65 568.60 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 292.57 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 295.49 568.60 Tm (think) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 317.66 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 320.58 568.60 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 335.18 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 338.09 568.60 Tm (leaks) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 362.60 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 365.52 568.60 Tm (occur) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 391.19 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 394.11 568.60 Tm (at) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 402.87 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 405.79 568.60 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 420.38 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 423.30 568.60 Tm (interfaces:) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 471.74 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 474.66 568.60 Tm (how) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 493.91 568.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 496.83 568.60 Tm (inputs) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 554.95 Tm (get) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 71.39 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 74.31 554.95 Tm (classified,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 120.41 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 123.33 554.95 Tm (which) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 150.17 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 153.09 554.95 Tm (gates) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 178.77 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 181.69 554.95 Tm (fire,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 199.19 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 202.11 554.95 Tm (how) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 221.37 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 224.29 554.95 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 238.88 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 241.80 554.95 Tm (ask-versus-answer) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 329.89 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 332.81 554.95 Tm (threshold) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 376.00 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 378.92 554.95 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 386.50 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 389.42 554.95 Tm (reached,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 430.27 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 433.19 554.95 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 450.71 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 453.63 554.95 Tm (what) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 475.80 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 478.72 554.95 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 493.32 554.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 496.24 554.95 Tm (system) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 541.30 Tm (treats) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 83.06 541.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 85.98 541.30 Tm (as) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 97.07 541.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 99.99 541.30 Tm (unknown.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 509.65 Tm (What) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 84.91 509.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 88.10 509.65 Tm (others) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 123.25 509.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 126.44 509.65 Tm (may) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 149.46 509.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 152.65 509.65 Tm (be) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 166.07 509.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 169.27 509.65 Tm (missing) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 490.70 Tm (Most) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 79.55 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 82.47 490.70 Tm (discussion) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 131.49 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 134.41 490.70 Tm (treats) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 160.67 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.59 490.70 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 178.18 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 181.10 490.70 Tm (rule) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 198.60 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 201.52 490.70 Tm (set) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 215.53 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 218.45 490.70 Tm (as) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 229.54 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 232.45 490.70 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 247.05 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 249.97 490.70 Tm (thing) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 272.73 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 275.65 490.70 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 284.41 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 287.33 490.70 Tm (protect.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 322.35 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 325.26 490.70 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 328.18 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 331.10 490.70 Tm (think) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 353.28 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 356.20 490.70 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 370.79 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 373.71 490.70 Tm (thing) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 396.47 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 399.39 490.70 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 408.15 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 411.07 490.70 Tm (protect) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 443.17 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 446.09 490.70 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 453.67 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 456.59 490.70 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 471.18 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 474.10 490.70 Tm (mapping) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 514.37 490.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 517.29 490.70 Tm (from) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 477.05 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 71.39 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 74.31 477.05 Tm (world) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 99.40 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 102.32 477.05 Tm (into) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 119.24 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 122.16 477.05 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 136.76 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 139.68 477.05 Tm (rule) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 157.18 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 160.10 477.05 Tm (set.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 177.03 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 179.94 477.05 Tm (A) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 186.95 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 189.87 477.05 Tm (learner) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 222.54 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 225.46 477.05 Tm (can) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 242.39 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 245.31 477.05 Tm (leave) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 270.40 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 273.32 477.05 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 287.92 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 290.83 477.05 Tm (rules) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 313.59 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 316.51 477.05 Tm (untouched) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 365.54 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 368.46 477.05 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 385.98 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 388.89 477.05 Tm (change) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 423.33 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 426.25 477.05 Tm (what) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 448.43 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 451.35 477.05 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 465.94 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 468.86 477.05 Tm (rules) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 491.62 477.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 494.53 477.05 Tm (are) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 463.40 Tm (applied) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 90.65 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 93.57 463.40 Tm (to.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 105.25 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 108.17 463.40 Tm (This) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 128.00 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.92 463.40 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 138.50 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 141.42 463.40 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 147.26 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 150.18 463.40 Tm (symmetry-and-invariants) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 265.11 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 268.03 463.40 Tm (way) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 286.70 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 289.62 463.40 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 298.37 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 301.29 463.40 Tm (looking) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 334.56 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 337.48 463.40 Tm (at) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 346.23 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 349.15 463.40 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 363.75 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 366.67 463.40 Tm (problem,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 407.51 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 410.43 463.40 Tm (which) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 437.27 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 440.19 463.40 Tm (comes) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 471.11 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 474.03 463.40 Tm (from) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 495.03 463.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 497.95 463.40 Tm (my) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 449.75 Tm (background) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 111.66 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 114.58 449.75 Tm (in) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 122.75 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 125.67 449.75 Tm (theoretical) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 174.11 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 177.03 449.75 Tm (physics) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 212.03 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 214.95 449.75 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 232.47 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.38 449.75 Tm (applied) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 269.24 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 272.16 449.75 Tm (math,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 298.42 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 301.33 449.75 Tm (where) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 329.93 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 332.84 449.75 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 347.44 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 350.36 449.75 Tm (first) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 367.27 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 370.19 449.75 Tm (question) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 409.88 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 412.80 449.75 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 420.38 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 423.30 449.75 Tm (what) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 445.48 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 448.40 449.75 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 455.98 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 458.90 449.75 Tm (conserved) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 507.33 449.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 510.25 449.75 Tm (under) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 436.10 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 62.64 436.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 65.56 436.10 Tm (transformation.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 404.45 Tm (The) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 77.25 404.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 80.44 404.45 Tm (testbed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 385.50 Tm (K-Dropz) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 95.30 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 98.22 385.50 Tm (\(Kintsugi-Dropz\)) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 174.06 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 176.98 385.50 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 184.56 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 187.48 385.50 Tm (my) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 201.48 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 204.40 385.50 Tm (own) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 223.66 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 226.57 385.50 Tm (design) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 257.51 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 260.43 385.50 Tm (for) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 272.68 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 275.60 385.50 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 281.44 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 284.36 385.50 Tm (small) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 308.85 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 311.77 385.50 Tm (local) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 333.36 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 336.28 385.50 Tm (world-learning) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 402.21 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 405.13 385.50 Tm (model) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 433.72 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 436.64 385.50 Tm (meant) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 465.82 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 468.74 385.50 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 477.49 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 480.41 385.50 Tm (run) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 495.58 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 498.50 385.50 Tm (on) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 510.18 385.50 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 513.10 385.50 Tm (an) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 371.85 Tm (ordinary) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 94.73 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 97.64 371.85 Tm (16GB-RAM) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 151.32 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.24 371.85 Tm (machine) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 193.92 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 196.84 371.85 Tm (with) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 215.51 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 218.43 371.85 Tm (no) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 230.10 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 233.02 371.85 Tm (cloud) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 258.12 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 261.04 371.85 Tm (model.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 292.55 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 295.46 371.85 Tm (A) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 302.47 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 305.39 371.85 Tm (fixed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 327.56 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 330.48 371.85 Tm (rule) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 347.99 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 350.90 371.85 Tm (set) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 364.91 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 367.83 371.85 Tm (\(eight) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 394.09 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 397.01 371.85 Tm (fixed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 419.19 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 422.11 371.85 Tm (principles) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 466.45 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 469.37 371.85 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 486.88 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 489.80 371.85 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 495.64 371.85 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 498.56 371.85 Tm (refusal\)) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 358.20 Tm (sits) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 72.55 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 75.47 358.20 Tm (in) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 83.64 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 86.56 358.20 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 92.39 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 95.31 358.20 Tm (symbolic) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 136.15 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 139.07 358.20 Tm (layer) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 161.82 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 164.74 358.20 Tm (that) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 182.25 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 185.17 358.20 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 199.77 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 202.69 358.20 Tm (model's) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 238.53 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 241.45 358.20 Tm (later) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 261.88 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 264.79 358.20 Tm (self-learning) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 321.98 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 324.90 358.20 Tm (phase) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 353.50 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 356.42 358.20 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 364.00 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 366.92 358.20 Tm (designed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 409.53 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 412.45 358.20 Tm (not) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 427.04 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 429.96 358.20 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 438.72 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 441.64 358.20 Tm (edit.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 461.48 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 464.40 358.20 Tm (Its) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 475.49 358.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 478.41 358.20 Tm (core) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 344.55 Tm (behavior) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 97.07 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 99.99 344.55 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 107.57 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 110.49 344.55 Tm ("ask,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 133.47 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 136.39 344.55 Tm (never) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 162.65 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 165.57 344.55 Tm (guess.") Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 200.23 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 203.15 344.55 Tm (Fail-closed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 253.91 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 256.83 344.55 Tm (gates) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 282.51 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 285.43 344.55 Tm (sit) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 295.93 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 298.85 344.55 Tm (in) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 307.01 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 309.93 344.55 Tm (front) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 330.94 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 333.86 344.55 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 342.62 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 345.54 344.55 Tm (any) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 362.47 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 365.38 344.55 Tm (effect,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 393.99 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 396.91 344.55 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 402.74 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 405.66 344.55 Tm (halt) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 422.59 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 425.51 344.55 Tm (seals) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 450.01 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 452.93 344.55 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 458.77 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 461.69 344.55 Tm (job) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 475.70 344.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 478.62 344.55 Tm (when) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 330.90 Tm (internal) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 91.23 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 94.15 330.90 Tm (thresholds) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 142.59 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 145.50 330.90 Tm (are) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 160.68 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.60 330.90 Tm (crossed,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 203.28 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 206.19 330.90 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 223.71 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 226.63 330.90 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 232.47 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.38 330.90 Tm (hash-chained) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 298.42 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 301.33 330.90 Tm (audit) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 324.10 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 327.02 330.90 Tm (log) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 341.02 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 343.94 330.90 Tm (makes) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 374.87 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 377.79 330.90 Tm (tampering) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 424.47 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 427.39 330.90 Tm (detectable.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 478.75 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 481.67 330.90 Tm (My) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 495.67 330.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 498.59 330.90 Tm (public) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 317.25 Tm (repositories) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 111.06 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 113.98 317.25 Tm (BS.AI) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 140.83 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 143.75 317.25 Tm (\(a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 153.09 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 156.00 317.25 Tm (security) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 192.18 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 195.10 317.25 Tm (kernel\)) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 227.18 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 230.10 317.25 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 247.62 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 250.54 317.25 Tm (RO-Nin) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 285.53 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 288.45 317.25 Tm (\(a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 297.79 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 300.70 317.25 Tm (red-team) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 342.71 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 345.63 317.25 Tm (harness\)) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 386.48 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 389.40 317.25 Tm (provide) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 423.83 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 426.75 317.25 Tm (related) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 458.84 317.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 461.76 317.25 Tm (tooling.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 285.60 Tm (What) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 84.91 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 88.10 285.60 Tm (I) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 91.30 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 94.50 285.60 Tm (would) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 127.72 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 130.92 285.60 Tm (do) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 144.97 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 148.17 285.60 Tm (over) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 172.46 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 175.65 285.60 Tm (6) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 182.05 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 185.24 285.60 Tm (to) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 196.10 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 199.30 285.60 Tm (12) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 212.08 285.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 215.28 285.60 Tm (months) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 266.65 Tm (1.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 65.56 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 68.48 266.65 Tm (Months) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 105.80 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 108.72 266.65 Tm (1-2:) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 127.39 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.31 266.65 Tm (Define) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 160.66 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.57 266.65 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 178.17 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 181.09 266.65 Tm (behaviors) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 226.61 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 229.53 266.65 Tm (precisely) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 270.95 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 273.87 266.65 Tm (\(fabrication,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 328.72 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 331.64 266.65 Tm (correct) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 363.73 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 366.64 266.65 Tm (clarifying) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 408.07 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 410.99 266.65 Tm (question,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 453.59 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 456.51 266.65 Tm (correct) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 488.60 266.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 491.52 266.65 Tm (refusal\).) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 253.00 Tm (Build) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 80.14 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 83.06 253.00 Tm (an) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 94.74 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 97.66 253.00 Tm (open) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 121.01 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 123.93 253.00 Tm (dataset) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 158.37 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 161.29 253.00 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 170.04 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 172.96 253.00 Tm (unanswerable,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 241.24 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 244.16 253.00 Tm (underspecified,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 315.36 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 318.28 253.00 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 335.80 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 338.71 253.00 Tm (false-premise) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 401.72 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 404.64 253.00 Tm (questions,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 452.50 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 455.42 253.00 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 472.94 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 475.85 253.00 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 481.69 253.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 484.61 253.00 Tm (scoring) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 239.35 Tm (harness) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 94.15 239.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 97.07 239.35 Tm (that) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 114.58 239.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 117.50 239.35 Tm (works) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 144.92 239.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 147.84 239.35 Tm (with) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 166.50 239.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 169.42 239.35 Tm (any) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 186.35 239.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 189.27 239.35 Tm (local) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 210.86 239.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 213.78 239.35 Tm (model.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 220.70 Tm (2.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 65.56 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 68.48 220.70 Tm (Months) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 105.80 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 108.72 220.70 Tm (2-4:) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 127.39 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.31 220.70 Tm (Build) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 153.65 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 156.57 220.70 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 162.41 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 165.33 220.70 Tm (baseline) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 204.43 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 207.35 220.70 Tm (testbed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 241.79 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 244.71 220.70 Tm (from) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 265.71 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 268.63 220.70 Tm (small) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 293.12 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 296.04 220.70 Tm (open) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 319.39 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 322.31 220.70 Tm (models) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 356.15 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 359.07 220.70 Tm (behind) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 390.59 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 393.51 220.70 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 399.35 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 402.27 220.70 Tm (simple) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 432.61 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 435.52 220.70 Tm (symbolic) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 476.36 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 479.28 220.70 Tm (gate.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 502.63 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 505.55 220.70 Tm (Run) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 524.81 220.70 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 527.72 220.70 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 207.05 Tm (self-learning) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 113.98 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 116.90 207.05 Tm (loop) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 136.75 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 139.67 207.05 Tm (with) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 158.34 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 161.25 207.05 Tm (adversarial) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 212.60 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 215.52 207.05 Tm (corpora) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 251.11 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 254.03 207.05 Tm (designed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 296.64 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 299.56 207.05 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 308.32 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 311.24 207.05 Tm (route) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 335.17 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 338.08 207.05 Tm (around) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 370.77 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 373.69 207.05 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 388.29 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 391.20 207.05 Tm (gate) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 411.64 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 414.56 207.05 Tm (or) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 423.89 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 426.81 207.05 Tm (shift) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 446.07 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 448.99 207.05 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 463.58 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 466.50 207.05 Tm (ask) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 482.84 207.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 485.76 207.05 Tm (threshold.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 193.40 Tm (Measure:) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 100.56 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 103.48 193.40 Tm (fabrication) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 151.92 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.84 193.40 Tm (versus) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 185.76 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 188.68 193.40 Tm (ask) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 205.02 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 207.94 193.40 Tm (rate,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 228.95 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 231.87 193.40 Tm (gate-bypass) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 289.06 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 291.98 193.40 Tm (rate) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 310.07 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 312.99 193.40 Tm (under) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 339.84 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 342.76 193.40 Tm (paraphrase) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 395.87 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 398.78 193.40 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 416.30 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 419.22 193.40 Tm (misclassification) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 495.06 193.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 497.98 193.40 Tm (attacks,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 179.75 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 74.31 179.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 77.23 179.75 Tm (audit-chain) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 128.59 179.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 131.51 179.75 Tm (integrity,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 171.19 179.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 174.11 179.75 Tm (before) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 203.87 179.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 206.79 179.75 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 224.31 179.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 227.23 179.75 Tm (after) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 248.24 179.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 251.16 179.75 Tm (N) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 258.74 179.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 261.66 179.75 Tm (updates.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 161.10 Tm (3.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 65.56 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 68.48 161.10 Tm (Months) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 105.80 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 108.72 161.10 Tm (4-8:) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 127.39 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.31 161.10 Tm (Link) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 149.57 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 152.49 161.10 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 167.08 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 170.00 161.10 Tm (K-Dropz) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 208.50 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 211.42 161.10 Tm (Rust) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 233.01 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.93 161.10 Tm (core) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 256.35 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 259.27 161.10 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 276.79 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 279.70 161.10 Tm (repeat) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 309.47 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 312.39 161.10 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 326.99 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 329.90 161.10 Tm (experiments) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 387.09 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 390.01 161.10 Tm (on) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 401.68 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 404.60 161.10 Tm (K-Dropz.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 446.02 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 448.94 161.10 Tm (Use) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 467.61 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 470.53 161.10 Tm (RO-Nin) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 505.53 161.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 508.45 161.10 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 147.45 Tm (red-team) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 98.81 147.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 101.73 147.45 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 116.32 147.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 119.24 147.45 Tm (gates.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 128.80 Tm (4.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 65.56 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 68.48 128.80 Tm (Months) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 105.80 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 10.5 Tf 1 0 0 1 108.72 128.80 Tm (8-12:) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 133.23 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 136.15 128.80 Tm (Characterize) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 195.66 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 198.58 128.80 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 213.18 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 216.10 128.80 Tm (leaks,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 243.52 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 246.44 128.80 Tm (test) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 263.37 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 266.29 128.80 Tm (fixes) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 287.87 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 290.79 128.80 Tm (\(for) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 306.54 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 309.46 128.80 Tm (example,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 352.06 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 354.98 128.80 Tm (checking) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 396.41 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 399.33 128.80 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 413.93 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 416.84 128.80 Tm (classifier) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 457.68 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 460.60 128.80 Tm (mapping,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 503.78 128.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 506.70 128.80 Tm (not) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 115.15 Tm (only) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 76.06 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 78.98 115.15 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 93.57 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 96.49 115.15 Tm (rules\),) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 125.66 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 128.58 115.15 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 146.09 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 149.01 115.15 Tm (write) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 171.18 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 174.10 115.15 Tm (up) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 185.77 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 188.69 115.15 Tm (what) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 210.87 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 213.79 115.15 Tm (held) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 233.63 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 236.55 115.15 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 254.06 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 256.98 115.15 Tm (what) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 279.16 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 282.08 115.15 Tm (did) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 296.08 115.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 299.00 115.15 Tm (not.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [374.85 749.70 462.96 764.20] /Border [0 0 0] /A << /S /URI /URI (https://makami.dev) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56.80 736.05 227.78 750.55] /Border [0 0 0] /A << /S /URI /URI (https://github.com/marcusokutsu-blip) >> >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.304 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R] >>
+endobj
+10 0 obj
+<< /Length 29862 >>
+stream
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 778.90 Tm (What) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 84.91 778.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 88.10 778.90 Tm (evidence) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 137.32 778.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 140.52 778.90 Tm (would) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 173.74 778.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 176.94 778.90 Tm (change) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 217.20 778.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 220.40 778.90 Tm (my) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 237.02 778.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 240.21 778.90 Tm (mind) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 759.95 Tm (If) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 62.64 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 65.56 759.95 Tm (fabrication,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 116.91 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 119.83 759.95 Tm (ask,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 139.09 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 142.01 759.95 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 159.52 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 162.44 759.95 Tm (bypass) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 195.70 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 198.62 759.95 Tm (rates) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 221.97 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 224.88 759.95 Tm (stay) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 244.14 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 247.06 759.95 Tm (flat) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 261.07 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 263.99 759.95 Tm (across) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 294.91 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 297.83 759.95 Tm (many) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 323.50 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 326.42 759.95 Tm (adversarial) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 377.76 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 380.68 759.95 Tm (updates,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 420.96 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 423.88 759.95 Tm (with) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 442.55 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 445.47 759.95 Tm (attacks) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 478.73 759.95 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 481.65 759.95 Tm (strong) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 746.30 Tm (enough) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 91.83 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 94.75 746.30 Tm (that) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 112.26 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 115.18 746.30 Tm (an) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 126.86 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 129.78 746.30 Tm (unprotected) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 185.23 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 188.14 746.30 Tm (baseline) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 227.25 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 230.17 746.30 Tm (drifts) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 252.92 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 255.84 746.30 Tm (clearly,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 289.09 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 292.01 746.30 Tm (then) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 312.44 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 315.36 746.30 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 329.96 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 332.88 746.30 Tm (boundary) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 376.65 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 379.57 746.30 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 387.15 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 390.07 746.30 Tm (tighter) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 419.25 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 422.17 746.30 Tm (than) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 442.60 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 445.52 746.30 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 448.44 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 451.36 746.30 Tm (expect) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 482.29 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 485.21 746.30 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 502.72 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 505.64 746.30 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 508.56 746.30 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 511.48 746.30 Tm (will) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 732.65 Tm (say) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 73.14 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 76.06 732.65 Tm (so.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 90.06 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 92.98 732.65 Tm (If) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 98.82 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 101.74 732.65 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 116.33 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 119.25 732.65 Tm (rules) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 142.01 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 144.93 732.65 Tm (cannot) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 176.45 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 179.37 732.65 Tm (be) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 191.04 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 193.96 732.65 Tm (shown) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 224.31 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 227.23 732.65 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 235.98 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 238.90 732.65 Tm (be) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 250.58 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 253.50 732.65 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 268.09 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 271.01 732.65 Tm (cause) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 299.02 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 301.94 732.65 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 310.70 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 313.62 732.65 Tm (any) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 330.55 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 333.46 732.65 Tm (behavior,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 376.65 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 379.57 732.65 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 382.49 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 385.41 732.65 Tm (will) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 399.98 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 402.90 732.65 Tm (drop) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 423.91 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 426.83 732.65 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 441.43 732.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 444.34 732.65 Tm (framing.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 701.00 Tm (Honest) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 95.77 701.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 98.97 701.00 Tm (status) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 682.05 Tm (The) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 74.89 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 77.81 682.05 Tm (K-Dropz) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 116.31 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 119.23 682.05 Tm (design) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 150.17 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 153.09 682.05 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 170.60 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 173.52 682.05 Tm (code) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 196.28 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 199.20 682.05 Tm (tree) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 217.29 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 220.21 682.05 Tm (exist,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 244.72 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 247.64 682.05 Tm (but) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 262.23 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 265.15 682.05 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 279.75 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 282.67 682.05 Tm (Rust) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 304.25 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 307.17 682.05 Tm (core) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 327.60 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 330.51 682.05 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 338.10 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 341.01 682.05 Tm (not) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 355.61 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 358.53 682.05 Tm (yet) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 372.54 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 375.45 682.05 Tm (linked,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 405.80 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 408.72 682.05 Tm (several) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 442.56 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 445.48 682.05 Tm (safety) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 473.49 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 476.41 682.05 Tm (pieces) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 506.76 682.05 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 509.68 682.05 Tm (are) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 668.40 Tm (coded) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 85.40 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 88.32 668.40 Tm (but) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 102.92 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 105.83 668.40 Tm (untested,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 149.03 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 151.95 668.40 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 169.47 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 172.38 668.40 Tm (there) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 196.31 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 199.23 668.40 Tm (are) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 214.41 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 217.32 668.40 Tm (no) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 229.00 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 231.92 668.40 Tm (K-Dropz) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 270.42 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 273.34 668.40 Tm (evals.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 300.77 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 303.69 668.40 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 306.61 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 309.52 668.40 Tm (claim) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 334.02 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 336.94 668.40 Tm (no) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 348.62 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 351.53 668.40 Tm (results.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 385.38 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 388.30 668.40 Tm (Some) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 415.72 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 418.64 668.40 Tm (architecture) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 473.49 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 476.41 668.40 Tm (details) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 506.76 668.40 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 509.68 668.40 Tm (are) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 654.75 Tm (proprietary.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 109.90 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 112.82 654.75 Tm (The) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.91 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 133.83 654.75 Tm (theory) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.01 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 165.93 654.75 Tm (behind) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 197.45 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 200.37 654.75 Tm (some) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 226.04 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 228.96 654.75 Tm (design) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 259.89 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 262.81 654.75 Tm (choices) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 298.40 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 301.32 654.75 Tm (\(Scale-Invariant) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 374.84 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 377.76 654.75 Tm (Phase) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 407.53 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 410.45 654.75 Tm (Rebound) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 453.06 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 455.98 654.75 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 473.49 654.75 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 476.41 654.75 Tm (Quadratic) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 641.10 Tm (Relativity\)) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 102.88 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 105.80 641.10 Tm (is) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 113.38 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 116.30 641.10 Tm (exploratory,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 171.16 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 174.07 641.10 Tm (unpublished,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 233.61 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 236.53 641.10 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 254.04 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 256.96 641.10 Tm (not) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 271.56 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 274.48 641.10 Tm (peer-reviewed;) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 343.91 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 346.83 641.10 Tm (public) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 374.26 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 377.18 641.10 Tm (deposits) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 416.28 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 419.20 641.10 Tm (are) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 434.37 641.10 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 437.29 641.10 Tm (at) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 446.05 641.10 Tm ( ) Tj ET
+BT 0 0 0.5019607843 rg /F1 10.5 Tf 1 0 0 1 448.96 641.10 Tm (https://osf.io/3d4zt/) Tj ET
+q 0.6 w 0 0 0.5019607843 RG 448.96 639.90 m 537.10 639.90 l S Q
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 627.45 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 74.31 627.45 Tm ( ) Tj ET
+BT 0 0 0.5019607843 rg /F1 10.5 Tf 1 0 0 1 77.23 627.45 Tm (https://doi.org/10.5281/zenodo.23893560) Tj ET
+q 0.6 w 0 0 0.5019607843 RG 77.23 626.25 m 268.70 626.25 l S Q
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 268.70 627.45 Tm (.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 271.62 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 274.54 627.45 Tm (The) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 292.63 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 295.55 627.45 Tm (experiments) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 352.73 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 355.65 627.45 Tm (do) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 367.33 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 370.25 627.45 Tm (not) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 384.84 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 387.76 627.45 Tm (depend) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 422.79 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 425.71 627.45 Tm (on) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 437.38 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 440.30 627.45 Tm (it) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 445.55 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 448.47 627.45 Tm (being) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 474.15 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 477.07 627.45 Tm (right,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 500.41 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 503.33 627.45 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 520.85 627.45 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 523.77 627.45 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 613.80 Tm (first) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 73.72 613.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 76.63 613.80 Tm (stage) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 102.32 613.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 105.24 613.80 Tm (uses) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 127.41 613.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.33 613.80 Tm (only) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 149.59 613.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 152.51 613.80 Tm (open) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 175.86 613.80 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 178.78 613.80 Tm (baselines.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 582.15 Tm (Why) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 81.08 582.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 84.27 582.15 Tm (I) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 87.47 582.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 90.67 582.15 Tm (am) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 107.28 582.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 110.48 582.15 Tm (well) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 132.22 582.15 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 135.41 582.15 Tm (placed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 563.20 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 59.72 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 62.64 563.20 Tm (work) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 84.80 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 87.72 563.20 Tm (full) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 101.14 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 104.06 563.20 Tm (time) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 123.89 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 126.81 563.20 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 144.33 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 147.25 563.20 Tm (alone,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 175.85 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 178.77 563.20 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 181.69 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 184.61 563.20 Tm (have) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 207.37 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 210.29 563.20 Tm (built) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 229.55 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 232.47 563.20 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 249.98 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 252.90 563.20 Tm (published) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 297.84 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 300.76 563.20 Tm (three) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 324.69 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 327.61 563.20 Tm (related) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 359.70 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 362.62 563.20 Tm (safety) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 390.64 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 393.56 563.20 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 411.07 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 413.99 563.20 Tm (security) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 450.16 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 453.08 563.20 Tm (repositories,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 510.26 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 513.18 563.20 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 530.70 563.20 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 533.62 563.20 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 549.55 Tm (have) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 79.56 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 82.48 549.55 Tm (about) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 108.75 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 111.67 549.55 Tm (20) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 123.35 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 126.27 549.55 Tm (years) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 151.94 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.86 549.55 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.62 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 166.54 549.55 Tm (self-directed) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 223.72 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 226.64 549.55 Tm (work) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 248.80 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 251.72 549.55 Tm (in) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 259.89 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 262.81 549.55 Tm (theoretical) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 311.25 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 314.17 549.55 Tm (physics) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 349.17 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 352.09 549.55 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 369.61 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 372.52 549.55 Tm (applied) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 406.38 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 409.30 549.55 Tm (math.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 435.56 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 438.47 549.55 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 441.39 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 444.31 549.55 Tm (have) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 467.08 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 470.00 549.55 Tm (no) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 481.67 549.55 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 484.59 549.55 Tm (institutional) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 535.90 Tm (record,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 89.48 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 92.39 535.90 Tm (no) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 104.07 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 106.99 535.90 Tm (prior) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 127.99 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 130.91 535.90 Tm (grants,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.01 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 165.93 535.90 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 183.44 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 186.36 535.90 Tm (no) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 198.04 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 200.95 535.90 Tm (demo) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 227.22 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 230.13 535.90 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 238.89 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 241.81 535.90 Tm (K-Dropz) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 280.31 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 283.23 535.90 Tm (right) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 303.66 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 306.57 535.90 Tm (now.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 328.75 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 331.67 535.90 Tm (I) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 334.59 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 337.51 535.90 Tm (am) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 352.09 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 355.01 535.90 Tm (asking) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 385.36 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 388.27 535.90 Tm (you) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 405.20 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 408.12 535.90 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 416.88 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 419.80 535.90 Tm (judge) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 445.48 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 448.40 535.90 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 462.99 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 465.91 535.90 Tm (question,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 508.52 535.90 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 511.44 535.90 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 522.25 Tm (plan,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 79.56 522.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 82.48 522.25 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 100.00 522.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 102.92 522.25 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 117.51 522.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 120.43 522.25 Tm (first) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 137.35 522.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 140.26 522.25 Tm (public) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 167.69 522.25 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 170.61 522.25 Tm (results.) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 56.80 490.60 Tm (Support) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 100.88 490.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 104.08 490.60 Tm (and) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 124.52 490.60 Tm ( ) Tj ET
+BT 0 0 0 rg /F2 11.5 Tf 1 0 0 1 127.72 490.60 Tm (budget) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 471.65 Tm (Funding) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 94.74 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 97.66 471.65 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 106.41 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 109.33 471.65 Tm (about) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 135.60 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 138.52 471.65 Tm ($50,000) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 176.47 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 179.39 471.65 Tm (for) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 191.64 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 194.56 471.65 Tm (12) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 206.24 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 209.16 471.65 Tm (months) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 243.58 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 246.50 471.65 Tm (\(stipend) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 283.85 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 286.77 471.65 Tm (of) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 295.53 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 298.45 471.65 Tm (about) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 324.72 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 327.64 471.65 Tm ($2,000) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 359.75 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 362.67 471.65 Tm (per) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 377.84 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 380.76 471.65 Tm (month) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 409.94 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 412.86 471.65 Tm (after) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 433.87 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 436.78 471.65 Tm (tax,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 453.71 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 456.63 471.65 Tm (plus) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 475.89 471.65 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 478.81 471.65 Tm (hardware,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 458.00 Tm (compute,) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 99.99 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 102.91 458.00 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 120.42 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 123.34 458.00 Tm (evals\);) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.26 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 157.18 458.00 Tm (a) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 163.02 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 165.94 458.00 Tm (6-month) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 204.45 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 207.37 458.00 Tm (version) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 241.21 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 244.13 458.00 Tm (at) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 252.89 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 255.81 458.00 Tm (about) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 282.08 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 285.00 458.00 Tm ($25,000) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 322.94 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 325.86 458.00 Tm (would) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 353.29 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 356.21 458.00 Tm (cover) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 381.88 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 384.80 458.00 Tm (stages) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 415.73 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 418.65 458.00 Tm (1) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 424.49 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 427.41 458.00 Tm (to) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 436.16 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 439.08 458.00 Tm (3.) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 447.84 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 450.76 458.00 Tm (Research) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 495.69 458.00 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 498.61 458.00 Tm (advice) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 56.80 444.35 Tm (and) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 74.31 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 77.23 444.35 Tm (help) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 97.08 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 100.00 444.35 Tm (refining) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 134.43 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 137.35 444.35 Tm (the) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 151.94 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 154.86 444.35 Tm (plan) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 174.70 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 177.62 444.35 Tm (would) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 205.05 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 207.97 444.35 Tm (also) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 227.23 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 230.14 444.35 Tm (be) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 241.82 444.35 Tm ( ) Tj ET
+BT 0 0 0 rg /F1 10.5 Tf 1 0 0 1 244.74 444.35 Tm (valuable.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [448.96 639.10 537.10 653.60] /Border [0 0 0] /A << /S /URI /URI (https://osf.io/3d4zt/) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [77.23 625.45 268.70 639.95] /Border [0 0 0] /A << /S /URI /URI (https://doi.org/10.5281/zenodo.23893560) >> >>
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.304 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R /Annots [11 0 R 12 0 R] >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000122 00000 n 
+0000000219 00000 n 
+0000000321 00000 n 
+0000000419 00000 n 
+0000056187 00000 n 
+0000056331 00000 n 
+0000056492 00000 n 
+0000056667 00000 n 
+0000086583 00000 n 
+0000086731 00000 n 
+0000086896 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+87075
+%%EOF
